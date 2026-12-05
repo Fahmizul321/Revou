@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ───── TOP BAR ───── -->
+  <header class="top-bar">
+    <div class="top-bar__left">
+      <span class="topbar-user-avatar">👤</span>
+      <span id="topbar-username" class="topbar-username">Guest</span>
+    </div>
+    <div class="top-bar__right">
+      <button id="theme-toggle" class="btn btn--icon" title="Toggle dark/light mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ───── MAIN ───── -->
+  <main class="dashboard">
+
+    <!-- GREETING -->
+    <section class="card greeting-card">
+      <div class="greeting-info-table">
+        <div class="greeting-info-row">
+          <span id="clock" class="greeting-info-value clock"></span>
+        </div>
+        <div class="greeting-info-row">
+          <span id="date-display" class="greeting-info-value date-display"></span>
+        </div>
+        <div class="greeting-info-row">
+          <h1 id="greeting-text" class="greeting-info-value greeting-text"></h1>
+        </div>
+      </div>
+      <div class="greeting-name-row">
+        <span id="greeting-name-display" class="greeting-name"></span>
+        <button id="edit-name-btn" class="btn btn--ghost btn--sm">Edit name</button>
+      </div>
+      <!-- Name modal -->
+      <div id="name-modal" class="modal hidden">
+        <div class="modal__box">
+          <h2 class="modal__title">What's your name?</h2>
+          <input id="name-input" class="input" type="text" placeholder="Enter your name" maxlength="40" />
+          <div class="modal__actions">
+            <button id="name-cancel-btn" class="btn btn--ghost">Cancel</button>
+            <button id="name-save-btn" class="btn btn--primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUS TIMER -->
+    <section class="card timer-card">
+      <h2 class="card__title">Focus Timer</h2>
+      <div id="timer-display" class="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" class="btn btn--primary">Start</button>
+        <button id="timer-stop" class="btn btn--secondary">Stop</button>
+        <button id="timer-reset" class="btn btn--ghost">Reset</button>
+      </div>
+      <div class="timer-duration-row">
+        <button class="btn btn--ghost btn--sm duration-preset" data-min="25">25 min</button>
+        <button class="btn btn--ghost btn--sm duration-preset" data-min="50">50 min</button>
+        <button class="btn btn--ghost btn--sm duration-preset" data-min="90">90 min</button>
+        <input id="custom-duration" class="input input--sm" type="number" min="1" max="180" placeholder="min" />
+        <button id="set-duration-btn" class="btn btn--secondary btn--sm">Set</button>
+      </div>
+    </section>
+
+    <!-- TO-DO LIST -->
+    <section class="card todo-card">
+      <h2 class="card__title">✅ To-Do List</h2>
+      <div class="todo-input-row">
+        <input id="todo-input" class="input" type="text" placeholder="Add a new task…" maxlength="120" />
+        <button id="todo-add-btn" class="btn btn--primary">Add</button>
+      </div>
+      <ul id="todo-list" class="todo-list"></ul>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="card links-card">
+      <h2 class="card__title">🔗 Quick Links</h2>
+      <div class="links-add-row">
+        <input id="link-label-input" class="input" type="text" placeholder="Label (e.g. GitHub)" maxlength="30" />
+        <input id="link-url-input" class="input" type="url" placeholder="https://…" maxlength="200" />
+        <button id="link-add-btn" class="btn btn--primary">Add</button>
+      </div>
+      <div id="links-grid" class="links-grid"></div>
+    </section>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
